@@ -119,6 +119,16 @@ curl -X POST http://localhost:3000/webhook/message \
 }'
 ```
 
+## Automated Test Output
+
+The PowerShell test suite validates:
+- query classification
+- confidence scoring
+- action routing
+- validation handling
+- AI drafted responses
+
+![Automated Test Output](./screenshots/test-output.png)
 ---
 
 ## 📝 Assumptions & Design Choices
@@ -126,3 +136,5 @@ curl -X POST http://localhost:3000/webhook/message \
 - **CommonJS:** Used as per requirements for compatibility.
 - **Statelessness:** The API treats each request as a new conversation (standard for simple webhooks).
 - **Security:** Basic input length limits and sanitization are implemented; production would require JWT and rate limiting.
+
+Note: The Anthropic API key provided for the assessment was temporary and may expire after the evaluation window. The application now handles expired or invalid API credentials gracefully.
